@@ -298,6 +298,52 @@
           "description": "The donation destination URL is edited in Project Play settings."
         }
       ]
+    },
+    {
+      "name": "faqs",
+      "label": "Project Play FAQs",
+      "type": "collection",
+      "path": "src/content/faqs",
+      "format": "json",
+      "filename": "{primary}.json",
+      "view": {
+        "primary": "question",
+        "fields": [
+          "question",
+          "order",
+          "visible"
+        ]
+      },
+      "fields": [
+        {
+          "name": "question",
+          "label": "Question",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "answer",
+          "label": "Answer",
+          "type": "rich-text",
+          "required": true,
+          "options": {
+            "format": "markdown",
+            "media": false
+          }
+        },
+        {
+          "name": "order",
+          "label": "Display order",
+          "type": "number",
+          "description": "Lower numbers appear first."
+        },
+        {
+          "name": "visible",
+          "label": "Visible on the website",
+          "type": "boolean",
+          "default": true
+        }
+      ]
     }
   ]
 }

@@ -8,10 +8,34 @@ import InstagramIcon from '../components/InstagramIcon.astro';
 import site from '../data/site.json';
 import {entries,safeUrl,date} from '../lib/content';
 const events=entries('events').sort((a,b)=>(a.start||'9999').localeCompare(b.start||'9999')||(a.order??0)-(b.order??0));
+const faqs=entries('faqs');
 const donation=safeUrl(campaign.ctaUrl);
 const money=(n:number)=>new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD',maximumFractionDigits:2}).format(n);
 const status=(event:Record<string,any>)=>event.status||'Upcoming';
 ---
-<Layout title={campaign.seoTitle} description={campaign.seoDescription}><div class="campaign"><section class="campaign-intro"><p class="eyebrow">A new playground for Mineola</p><h1>{campaign.title}</h1><p class="intro">{campaign.story}</p>{donation&&<><DonationInstructions url={donation} label={campaign.ctaLabel}/><p class="donation-assurance">Donations are eligible for a tax receipt.<br/>100% of your donation goes directly to Project Play.</p></>}</section><Progress/><section class="events" aria-labelledby="events-title"><h2 id="events-title">Our fundraisers</h2>{events.length?<ol class="event-timeline">{events.map(event=><li><div class="event-heading"><span class:list={['status',{'running':status(event)==='Running','completed':['Completed','Closed'].includes(status(event))}]}>{status(event)}</span><span class="event-date">{event.dateLabel||date(event.start)||'Date to come'}{date(event.end)&&date(event.end)!==date(event.start)&&` – ${date(event.end)}`}</span></div><h3>{event.title}</h3>{event.description&&<div class="event-description" set:html={renderDescription(event.description)} />}{event.location&&<p class="location">{event.location}</p>}{status(event)!=='Closed'&&safeUrl(event.url)&&<a class="button event-cta" href={safeUrl(event.url)} target={event.url.startsWith('http')?'_blank':undefined} rel={event.url.startsWith('http')?'noopener noreferrer':undefined}>{event.ctaLabel||'Event details'}</a>}</li>)}</ol>:<p class="empty-state">Our next fundraising events will be posted here soon.</p>}</section><a class="instagram-link" href={site.instagramUrl} target="_blank" rel="noopener noreferrer"><InstagramIcon/><span>Follow us on Instagram</span></a></div></Layout>
+<Layout title={campaign.seoTitle} description={campaign.seoDescription}><div class="campaign"><section class="campaign-intro"><p class="eyebrow">A new playground for Mineola</p><h1>{campaign.title}</h1><p class="intro">{campaign.story}</p>{donation&&<><DonationInstructions url={donation} label={campaign.ctaLabel}/><p class="donation-assurance">Donations are eligible for a tax receipt.<br/>100% of your donation goes directly to Project Play.</p></>}</section><Progress/><section class="events" aria-labelledby="events-title"><h2 id="events-title">Our fundraisers</h2>{events.length?<ol class="event-timeline">{events.map(event=><li><div class="event-heading"><span class:list={['status',{'running':status(event)==='Running','completed':['Completed','Closed'].includes(status(event))}]}>{status(event)}</span><span class="event-date">{event.dateLabel||date(event.start)||'Date to come'}{date(event.end)&&date(event.end)!==date(event.start)&&` – ${date(event.end)}`}</span></div><h3>{event.title}</h3>{event.description&&<div class="event-description" set:html={renderDescription(event.description)} />}{event.location&&<p class="location">{event.location}</p>}{status(event)!=='Closed'&&safeUrl(event.url)&&<a class="button event-cta" href={safeUrl(event.url)} target={event.url.startsWith('http')?'_blank':undefined} rel={event.url.startsWith('http')?'noopener noreferrer':undefined}>{event.ctaLabel||'Event details'}</a>}</li>)}</ol>:<p class="empty-state">Our next fundraising events will be posted here soon.</p>}</section>
+{faqs.length > 0 && <section class="faqs" aria-labelledby="faq-title">
+<h2 id="faq-title">Frequently asked questions</h2>
+<div class="faq-list">{faqs.map(faq => <details class="faq-item">
+<summary>{faq.question}</summary>
+<div class="faq-answer" set:html={renderDescription(faq.answer)} />
+</details>)}</div>
+</section>}
+<a class="instagram-link" href={site.instagramUrl} target="_blank" rel="noopener noreferrer"><InstagramIcon/><span>Follow us on Instagram</span></a></div></Layout>
 
-<style>.donation-assurance{margin:14px auto 0;max-width:480px;font-size:14px;line-height:1.6;color:#4d6057}</style>
+<style>.donation-assurance{margin:14px auto 0;max-width:480px;font-size:14px;line-height:1.6;color:#4d6057}
+.faqs{margin-top:3.5rem}
+.faqs h2{margin:0 0 1.5rem}
+.faq-item{border-bottom:1px solid #ccd6c4}
+.faq-item:first-child{border-top:1px solid #ccd6c4}
+.faq-item summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.5rem;padding:1rem 0;cursor:pointer;font-size:1.0625rem;font-weight:600;line-height:1.5;list-style:none}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:'+';flex-shrink:0;font-size:1.5rem;font-weight:400}
+.faq-item[open] summary::after{content:'−'}
+.faq-item summary:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
+.faq-answer{padding:0 0 1.25rem;line-height:1.7;overflow-wrap:anywhere}
+.faq-answer :global(p){margin:0 0 1rem}
+.faq-answer :global(p:last-child){margin-bottom:0}
+.faq-answer :global(a){text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:600px){.faqs{margin-top:2.5rem}.faq-item summary{font-size:1rem}}
+</style>
