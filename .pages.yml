@@ -224,6 +224,80 @@
           "description": "For an approximate date, such as October 2026."
         }
       ]
+    },
+    {
+      "name": "donation-popup",
+      "label": "Donation popup",
+      "type": "file",
+      "path": "src/data/donation-popup.json",
+      "format": "json",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Popup title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "introduction",
+          "label": "Introduction",
+          "type": "text"
+        },
+        {
+          "name": "steps",
+          "label": "Donation steps",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "text",
+              "label": "Step instructions",
+              "type": "rich-text",
+              "required": true,
+              "options": {
+                "format": "markdown",
+                "media": false
+              }
+            }
+          ],
+          "description": "Add, remove or reorder steps. Bold text and links are supported."
+        },
+        {
+          "name": "message",
+          "label": "Message to copy",
+          "type": "string",
+          "required": true,
+          "description": "The exact message donors should enter on SchoolCash Online."
+        },
+        {
+          "name": "copyLabel",
+          "label": "Copy button text",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "copiedText",
+          "label": "Copy confirmation",
+          "type": "string"
+        },
+        {
+          "name": "copyErrorText",
+          "label": "Manual copy instructions",
+          "type": "string"
+        },
+        {
+          "name": "continueLabel",
+          "label": "Continue button text",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "note",
+          "label": "Note below continue button",
+          "type": "text",
+          "description": "The donation destination URL is edited in Project Play settings."
+        }
+      ]
     }
   ]
 }
