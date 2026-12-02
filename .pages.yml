@@ -87,7 +87,7 @@
           "name": "raised",
           "label": "Amount raised (CAD)",
           "type": "number",
-          "description": "Total collected, including the council allocation and all fundraiser proceeds. Update this when adding fundraiser amounts."
+          "description": "Total collected, including the council allocation, school contribution and all fundraiser proceeds. Update this when adding fundraiser amounts."
         },
         {
           "name": "lastUpdated",
@@ -125,6 +125,11 @@
         {
           "name": "initialAllocation",
           "label": "2025–2026 council allocation (CAD)",
+          "type": "number"
+        },
+        {
+          "name": "schoolContribution",
+          "label": "Mineola Public School contribution (CAD)",
           "type": "number"
         }
       ]
